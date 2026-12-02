@@ -1,236 +1,433 @@
+
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import MindvestmentCard from '../components/MindvestmentCard.astro';
-import ArticleCard from '../components/ArticleCard.astro';
-import { navCategories } from '../data/site';
-import { t } from '../i18n/ui';
-import { urlFor } from '../i18n/content';
-
-const all = (await getCollection('articles', ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order
-);
-
-const hero = all.find((a) => a.data.featured) ?? all[0];
-const latest = all.filter((a) => a.id !== hero?.id).slice(0, 6);
-const withVideo = all.find((a) => a.data.video);
-
-const complaints = [
-  { key: 'complaint.tired', href: '/sleep' },
-  { key: 'complaint.cantSleep', href: '/sleep' },
-  { key: 'complaint.wired', href: hero ? urlFor(hero) : '/sleep' },
-  { key: 'complaint.stiff', href: '/move' },
-  { key: 'complaint.noTime', href: '/start' },
-  { key: 'complaint.dontKnow', href: '/start' }
-];
 ---
 
-<Base title={t('home.h1')}>
-  <section class="wrap hero">
-    <div class="hero-copy">
-      <h1>{t('home.h1')}</h1>
-      <p class="lede">{t('home.lede')}</p>
-      <div class="cta">
-        <a class="btn" href="/start">{t('home.ctaStart')}</a>
-        <a class="btn btn-quiet" href="/sleep">{t('home.ctaSleep')}</a>
+<Base title="Mindvestments — Small things, compounded.">
+
+  <section class="intro wrap">
+    <p class="eyebrow">MINDVESTMENTS · BODY · MIND · LIFESTYLE</p>
+    <h1>Small things,<br />compounded.</h1>
+    <p class="intro-text">
+      Practical ways to improve your body, mind and everyday life.
+      One small investment at a time.
+    </p>
+  </section>
+
+  <section class="featured wrap">
+
+    <a class="main-article" href="/mind/physiological-sigh/">
+      <div class="main-image">
+        <img
+          src="/images/mind/the-fastest-way-to-calm-down.png"
+          alt="The fastest way to calm down"
+          fetchpriority="high"
+        />
       </div>
-      <p class="note">{t('home.note')}</p>
+      <div class="main-copy">
+        <span class="category">MIND · BREATHING</span>
+        <h2>The fastest way to calm down</h2>
+        <p>
+          One simple breathing technique can help you shift your
+          nervous system from stress toward calm.
+        </p>
+        <span class="read-more">Explore the technique →</span>
+      </div>
+    </a>
+
+    <div class="side-articles">
+
+      <a class="side-article" href="/move/stiff-hips-stretch">
+        <img
+          src="/images/move/tanya-stiff-hips-hero.png"
+          alt="Stiff hips stretch"
+          loading="lazy"
+        />
+        <div class="side-copy">
+          <span class="category">BODY · MOBILITY</span>
+          <h2>Stiff hips? Start here.</h2>
+          <span class="read-more">Read article →</span>
+        </div>
+      </a>
+
+      <a class="side-article" href="/sleep/yoga-before-bed/">
+        <img
+          src="/images/sleep/ten-slow-minutes.png"
+          alt="Yoga before bed"
+          loading="lazy"
+        />
+        <div class="side-copy">
+          <span class="category">SLEEP · RELAXATION</span>
+          <h2>Ten slow minutes before bed</h2>
+          <span class="read-more">Read article →</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-heading">
+      <span class="eyebrow">EXPLORE MINDVESTMENTS</span>
+      <h2>Invest in yourself.</h2>
+      <p>Small actions. Meaningful improvements.</p>
     </div>
 
-    {
-      hero && (
-        <div class="hero-card">
-          <MindvestmentCard
-            action={hero.data.action}
-            minutes={hero.data.minutes}
-            difficulty={hero.data.difficulty}
-            payoff={hero.data.payoff}
-            timeToEffect={hero.data.timeToEffect}
-            evidence={hero.data.evidence}
-            pillar={hero.data.pillar}
-            href={urlFor(hero)}
+    <div class="categories">
+
+      <a class="category-card" href="/move/">
+        <div class="category-image">
+          <img
+            src="/images/move/neck-stretches-tight-neck.png"
+            alt="Neck stretches and mobility"
+            loading="lazy"
           />
+          <span class="category-number">01</span>
         </div>
-      )
-    }
-  </section>
-
-  <hr class="wrap rule" />
-
-  <section class="wrap section">
-    <h2>{t('home.complaintsHeading')}</h2>
-    <div class="complaints">
-      {complaints.map((c) => <a class="complaint" href={c.href}>{t(c.key)}</a>)}
-    </div>
-  </section>
-
-  <section class="wrap section">
-    <h2>{t('home.pillarsHeading')}</h2>
-    <div class="pillars">
-      {
-        navCategories.map((cat) => (
-          <a class="pillar" href={cat.href} style={`--marker: var(--pillar-${cat.pillars[0]})`}>
-            <span class="pillar-name">{t(`category.${cat.id}.label`)}</span>
-            <span class="pillar-blurb">{t(`category.${cat.id}.blurb`)}</span>
-          </a>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="wrap section">
-    <h2>{t('home.howHeading')}</h2>
-    <ol class="steps measure">
-      <li><h3>{t('home.step1Title')}</h3><p>{t('home.step1Body')}</p></li>
-      <li><h3>{t('home.step2Title')}</h3><p>{t('home.step2Body')}</p></li>
-      <li><h3>{t('home.step3Title')}</h3><p>{t('home.step3Body')}</p></li>
-    </ol>
-  </section>
-
-  {
-    withVideo && (
-      <section class="wrap section">
-        <h2>{t('home.watchHeading')}</h2>
-        <p class="measure">{t('home.watchBody')}</p>
-        <p><a href={urlFor(withVideo)}>{withVideo.data.video?.title}</a></p>
-      </section>
-    )
-  }
-
-  {
-    latest.length > 0 && (
-      <section class="wrap section">
-        <h2>{t('home.latestHeading')}</h2>
-        <div class="grid">
-          {latest.map((a) => (
-            <ArticleCard
-              href={urlFor(a)}
-              title={a.data.title}
-              description={a.data.description}
-              pillar={a.data.pillar}
-              cluster={a.data.cluster}
-              minutes={a.data.minutes}
-              evidence={a.data.evidence}
-              hasVideo={!!a.data.video}
-              videoDuration={a.data.video?.duration}
-              image={a.data.image}
-            />
-          ))}
+        <div class="category-content">
+          <h3>Body</h3>
+          <p>Movement, mobility and physical wellbeing.</p>
+          <span class="category-link">Explore body →</span>
         </div>
-      </section>
-    )
-  }
+      </a>
 
-  <section class="wrap section">
-    <div class="trust">
-      <h2>{t('home.trustHeading')}</h2>
-      <p class="measure">{t('home.trustBody')}</p>
-      <p><a href="/evidence">{t('home.trustLink')}</a></p>
+      <a class="category-card" href="/mind/">
+        <div class="category-image">
+          <img
+            src="/images/mind/meditation-artikel.png"
+            alt="Meditation and mental wellbeing"
+            loading="lazy"
+          />
+          <span class="category-number">02</span>
+        </div>
+        <div class="category-content">
+          <h3>Mind</h3>
+          <p>Stress, focus, breathing and mental clarity.</p>
+          <span class="category-link">Explore mind →</span>
+        </div>
+      </a>
+
+      <a class="category-card" href="/sleep/">
+        <div class="category-image">
+          <img
+            src="/images/sleep/naps-photo.png"
+            alt="Rest and recovery"
+            loading="lazy"
+          />
+          <span class="category-number">03</span>
+        </div>
+        <div class="category-content">
+          <h3>Lifestyle</h3>
+          <p>Sleep, recovery and everyday habits.</p>
+          <span class="category-link">Explore lifestyle →</span>
+        </div>
+      </a>
+
     </div>
   </section>
 
-  <section class="wrap section">
-    <div class="news">
-      <h2>{t('home.newsHeading')}</h2>
-      <p>{t('home.newsBody')}</p>
-      <p class="note">{t('home.newsNote')}</p>
-    </div>
+  <section class="closing wrap">
+    <p class="eyebrow">A BETTER WAY FORWARD</p>
+    <h2>Your next investment<br />is a small one.</h2>
+    <p>
+      You don't need to change everything.
+      Start with one action and build from there.
+    </p>
+    <a href="/start/" class="button">Find where to start →</a>
   </section>
+
 </Base>
 
 <style>
-  .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--s6); align-items: start; padding-block: var(--s7) var(--s6); }
-  .hero h1 { font-size: var(--fs-4xl); max-width: 14ch; margin-bottom: var(--s3); }
-  .hero .lede { max-width: 46ch; color: var(--text-muted); }
-  .cta { display: flex; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s4); }
-  .note { font-size: var(--fs-xs); color: var(--text-muted); margin-top: var(--s2); }
+  .intro {
+    padding-top: clamp(55px, 9vw, 110px);
+    padding-bottom: 45px;
+  }
 
-  /*
-    Six fixed items, so a fixed column count (rather than auto-fill/
-    minmax) guarantees full, even rows at every breakpoint instead of
-    leaving a leftover item to stretch or an empty gap on the last row:
-    3x2 on desktop, 2x3 on tablet, 1x6 stacked on mobile.
-  */
-  .complaints {
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: .14em;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .intro h1 {
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 1.03;
+    letter-spacing: -.045em;
+    margin: 22px 0;
+  }
+
+  .intro-text {
+    max-width: 550px;
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .featured {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
+    grid-template-columns: 1.55fr 1fr;
+    gap: 24px;
+    padding-bottom: 85px;
+  }
+
+  .main-article,
+  .side-article {
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--bg);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
   }
-  .complaint { background: var(--bg); padding: var(--s3); text-decoration: none; font-family: var(--font-display); font-size: var(--fs-lg); color: var(--text); transition: background 160ms ease-out; }
-  .complaint:hover { background: var(--surface); color: var(--accent); }
 
-  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s3); }
-  .pillar { border-top: 3px solid var(--marker); padding-top: var(--s2); text-decoration: none; color: var(--text); display: block; }
-  .pillar-name { display: block; font-family: var(--font-display); font-size: var(--fs-lg); }
-  .pillar-blurb { display: block; font-size: var(--fs-sm); color: var(--text-muted); margin-top: 0.2rem; }
-  .pillar-soon { display: inline-block; margin-top: var(--s1); font-size: var(--fs-xs); color: var(--text-muted); border: 1px dashed var(--border-strong); border-radius: 100px; padding: 0.1rem 0.5rem; }
-  .pillar:hover .pillar-name { color: var(--accent); }
-
-  /*
-    Each <li> has three grid items once the ::before counter is counted:
-    the number, the <h3>, and the <p>. With only two explicit columns,
-    grid auto-placement put the number and heading on row 1 and then
-    wrapped the paragraph alone onto row 2 in the 2.5rem number column —
-    squeezing the description text into a ~40px column. Placing every
-    item explicitly fixes that: number spans both rows in column 1,
-    heading and description both sit in column 2.
-  */
-  .steps { list-style: none; padding: 0; counter-reset: step; }
-  .steps li {
-    counter-increment: step;
-    display: grid;
-    grid-template-columns: 2.5rem minmax(280px, 500px);
-    grid-template-rows: auto auto;
-    column-gap: var(--s3);
-    padding-block: var(--s3);
-    border-top: 1px solid var(--border);
+  .main-image {
+    overflow: hidden;
   }
-  .steps li::before {
-    content: counter(step);
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    font-family: var(--font-display);
-    font-size: var(--fs-lg);
+
+  .main-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform .3s ease;
+  }
+
+  .main-copy {
+    padding: 28px;
+  }
+
+  .main-copy h2 {
+    font-size: clamp(27px, 3vw, 39px);
+    line-height: 1.15;
+    margin: 12px 0;
+  }
+
+  .main-copy p {
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .side-articles {
+    display: grid;
+    gap: 24px;
+  }
+
+  .side-article {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    align-items: stretch;
+  }
+
+  .side-article img {
+    width: 100%;
+    height: 100%;
+    min-height: 190px;
+    object-fit: cover;
+  }
+
+  .side-copy {
+    padding: 20px;
+    align-self: center;
+  }
+
+  .side-copy h2 {
+    font-size: 22px;
+    line-height: 1.2;
+    margin: 12px 0;
+  }
+
+  .category {
+    font-size: 10px;
+    letter-spacing: .1em;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .read-more {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
     color: var(--accent);
   }
-  .steps h3 { grid-column: 2; grid-row: 1; margin-bottom: 0.2rem; font-size: var(--fs-lg); }
-  .steps p { grid-column: 2; grid-row: 2; margin: 0; color: var(--text-muted); font-size: var(--fs-sm); }
 
-  /*
-    Fixed column counts here too, for the same reason as .complaints:
-    the homepage always shows up to 6 "latest" articles, so 3/2/1 across
-    breakpoints keeps every row full-width and evenly sized rather than
-    stretching a short last row or leaving empty grid tracks beside it.
-  */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--s4) var(--s3);
+  .main-article:hover img {
+    transform: scale(1.025);
   }
 
-  .trust, .news { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--s5); }
+  .main-article:hover h2,
+  .side-article:hover h2 {
+    color: var(--accent);
+  }
+
+  .section {
+    padding-top: 65px;
+    padding-bottom: 75px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-heading {
+    margin-bottom: 32px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(32px, 4vw, 46px);
+    margin: 12px 0;
+  }
+
+  .section-heading p {
+    color: var(--text-muted);
+  }
+
+  /* Category cards */
+
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .category-card {
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+
+  .category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .07);
+  }
+
+  .category-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 5 / 4;
+    background: var(--surface);
+  }
+
+  .category-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .45s ease;
+  }
+
+  .category-card:hover .category-image img {
+    transform: scale(1.045);
+  }
+
+  .category-number {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(255, 255, 255, .92);
+    color: #30342e;
+    padding: 7px 12px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .category-content {
+    padding: 25px 27px 28px;
+  }
+
+  .category-content h3 {
+    font-family: var(--font-display);
+    font-size: 30px;
+    margin: 0 0 10px;
+  }
+
+  .category-content p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    min-height: 52px;
+    margin: 0;
+  }
+
+  .category-link {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .closing {
+    padding-top: 80px;
+    padding-bottom: 100px;
+    text-align: center;
+  }
+
+  .closing h2 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.1;
+    margin: 20px 0;
+  }
+
+  .closing p:not(.eyebrow) {
+    max-width: 450px;
+    margin: 0 auto 25px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 15px 25px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+  }
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; gap: var(--s4); padding-block: var(--s5) var(--s4); }
-    .hero h1 { max-width: none; }
-  }
+    .featured {
+      grid-template-columns: 1fr;
+    }
 
-  @media (max-width: 820px) {
-    .complaints, .grid { grid-template-columns: repeat(2, 1fr); }
+    .categories {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 520px) {
-    .complaints, .grid { grid-template-columns: 1fr; }
-
-    .steps li {
-      grid-template-columns: 2.5rem 1fr;
-      column-gap: var(--s2);
+    .categories {
+      grid-template-columns: 1fr;
     }
-    .steps h3,
-    .steps p { grid-column: 2; max-width: none; }
+
+    .category-image {
+      aspect-ratio: 16 / 10;
+    }
+
+    .side-article {
+      grid-template-columns: 38% 1fr;
+    }
+
+    .side-article img {
+      min-height: 155px;
+    }
+
+    .side-copy {
+      padding: 13px;
+    }
+
+    .side-copy h2 {
+      font-size: 18px;
+    }
+
+    .main-copy {
+      padding: 20px;
+    }
   }
 </style>

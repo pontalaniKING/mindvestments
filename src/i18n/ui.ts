@@ -150,23 +150,23 @@ export const ui: Dict = {
       'It is general information written carefully. It cannot know your history, your medication or your diagnosis. Anything persistent or frightening belongs with a doctor.',
 
     'about.title': 'About',
-    'about.description': 'Who writes this, and why it exists.',
-    'about.photoPlaceholder': 'Your photo goes here',
+    'about.description': 'Our curiosity about health and wellbeing, and how we turn it into practical guidance.',
+    'about.photoPlaceholder': 'Curious about feeling and living well.',
     'about.photoCaption':
-      'A real photograph matters more here than anywhere else on the site. Health writing without a face behind it does not get trusted, by readers or by search engines.',
-    'about.h1': 'About',
+      'We love health and wellbeing, and we are always looking for thoughtful new ideas and practical strategies that can help us feel and function at our best.',
+    'about.h1': 'Better wellbeing, one small step at a time',
     'about.lede':
-      'Replace everything below with your own words. Keep it short, specific and free of claims you cannot back up.',
-    'about.whyHeading': 'Why this exists',
+      'Mindvestments is for people who want to take better care of themselves without getting lost in endless rules. We explore useful ways to sleep better, move more, eat well and think more clearly.',
+    'about.whyHeading': 'Why Mindvestments exists',
     'about.whyBody':
-      'Most people do not have an information problem. They have an ordering problem. They know forty things they should be doing, have energy for two, and pick the wrong two. Every page here is one action with a cost, a return and an honest grade on the evidence behind it.',
-    'about.whoHeading': 'Who writes it',
+      'There is no shortage of health advice, but it can be difficult to know what is worth trying. We look for clear, realistic strategies, explain the evidence behind them and focus on small actions that can fit into everyday life.',
+    'about.whoHeading': 'Who is behind it',
     'about.whoBody':
-      'Say who you are, what you actually know well, and what you do not. Being specific about the limits of your expertise is what makes the rest believable.',
-    'about.fundedHeading': 'How it is funded',
-    'about.fundedBody': 'State it plainly. If nothing earns money yet, say that. If that changes, say what changed.',
-    'about.contactHeading': 'Get in touch',
-    'about.contactBody': 'Corrections are welcome and get published.',
+      'Mindvestments is created by a curious editorial team with a shared interest in health and wellbeing. We review reliable sources, make the limits of the evidence clear and update our articles when the evidence changes. Our content is general information, not a substitute for personal medical advice.',
+    'about.fundedHeading': 'How we stay independent',
+    'about.fundedBody': 'No brand pays for a recommendation on this site, and we do not choose recommendations because they earn money. Our aim is to make useful, evidence-aware information available to everyone.',
+    'about.contactHeading': 'Let us hear from you',
+    'about.contactBody': 'Have a question, a correction or a strategy that has helped you? We would be glad to hear from you.',
 
     'contact.title': 'Contact',
     'contact.description': 'Corrections, questions, or something that helped or did not work for you.',
